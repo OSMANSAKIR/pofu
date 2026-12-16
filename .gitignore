@@ -1,0 +1,9 @@
+*.svg
+index.html
+preview.json
+start.js
+review.json
+look.json
+.DS_Store
+.rounds.json
+kept/

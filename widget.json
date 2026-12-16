@@ -1,0 +1,26 @@
+{
+ "skill": "90c5cee9.8bde8bcd",
+ "harness": "1.1",
+ "name": "Pofu Cep Hayvanı",
+ "prompt": "Eski Japon oyuncağı tarzında, her gün beslememiz ve bakmamız gereken bir sanal evcil hayvan; oyun sadece widget üzerinden oynanır, modern görünüşlü.",
+ "look": {
+  "level": 4,
+  "style": "Calm card",
+  "idea": "Pofu nasıl, aç mı, mutlu mu",
+  "hero": "mercan renkli yuvarlak Pofu, yüzü ruh halini gösterir",
+  "archetype": "level",
+  "palette": "beyaz kart, siyah mürekkep, mercan vurgu; koyu modda koyu kart",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 72
+  }
+ ]
+}
