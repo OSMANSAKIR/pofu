@@ -78,8 +78,6 @@ Pofu is a **Claude widget**. Widgets in the Claude iOS app are written in a few 
 2. In Claude, attach [`widget.js`](widget.js) and [`widget.json`](widget.json), then ask: *"Make this my Home Screen widget."*
 3. Add Claude's **Widgets** widget to your Home Screen and choose Pofu.
 
-> The widget's own labels are in **Turkish** (*Besle* = Feed, *Oyna* = Play, *Temizle* = Clean). Want English? Add *"…and translate its labels to English"* to your message in step 2.
-
 > The widget can't send notifications or play sounds (iOS widgets can't). Pofu won't buzz you. You'll just catch it looking hungry. That's honestly more stressful.
 
 ## Add a 10th Pofu
@@ -114,7 +112,7 @@ Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `
 - **Yumurtadan yetişkine:** İlk gün kendi renginde bir yumurtadır, sadece ısıtabilirsin. Gece yarısı çatlar, sonra sırayla bebek, genç ve yetişkin olur. Her evrede kafasındaki detay büyür: 1 anten 2'ye, sonra 3 uzun antene çıkar.
 - **Hareket eder:** Her dokunuşta zıplayıp sallanır, yumurtadan çıkarken büyüyerek belirir.
 - **Her boyutta başka bir görünüm:** küçük, orta, büyük ve ekstra büyük. Kilit ekranı ve Denetim Merkezi'nde de var.
-- **Kurulum:** iOS 26.4 ve üstü, en yeni Claude uygulaması ve widget'ların açık olduğu bir plan (beta: Pro, Max, Ultra) gerekiyor. `widget.js` ve `widget.json` dosyalarını Claude'a ver ve "bunu ana ekran widget'ım yap" de.
+- **Kurulum:** iOS 26.4 ve üstü, en yeni Claude uygulaması ve widget'ların açık olduğu bir plan (beta: Pro, Max, Ultra) gerekiyor. `widget.js` ve `widget.json` dosyalarını Claude'a ver ve "bunu ana ekran widget'ım yap" de. Widget'ın yazıları İngilizce. Türkçe istersen mesajına "yazılarını Türkçeye çevir" diye ekle.
 
 Beğendiysen ⭐ bırak, Pofu'nun ekran görüntüsünü paylaş, yeni bir Pofu fikrini issue olarak aç.
 

@@ -29,10 +29,10 @@ const KINDS = [
   ["Tofu", "#E9D3A8", "blocks", .86, .7, .16], ["Bofu", "#A07CF0", "horns", .94, .72, .34], ["Zofu", "#F4C431", "antenna", .9, .72, .38],
   ["Kofu", "#F48FB8", "cat", .92, .72, .36], ["Nofu", "#2EC4B6", "spout", 1, .56, .5], ["Rofu", "#FF9A3C", "tuft", .9, .72, .38]];
 const kindOf = s => KINDS[s.kind ?? 0];
-const SHORT = { happy: "mutlu", fine: "iyi", hungry: "aç", dirty: "kirli", sad: "sıkıldı", sleep: "uyuyor", gone: "gitti", egg: "yumurtada" };
+const SHORT = { happy: "happy", fine: "okay", hungry: "hungry", dirty: "dirty", sad: "bored", sleep: "asleep", gone: "gone", egg: "an egg" };
 const EMOTE = { happy: "heart", hungry: "bowl-food", dirty: "broom", sad: "cloud-rain", sleep: "moon-stars" };   // the bubble over its head
-const LOG = { feed: ["Yemek", "bowl-food"], play: ["Oyun", "tennis-ball"], clean: ["Temizlik", "broom"], warm: ["Isıtıldı", "fire"], egg: ["Yumurta geldi", "egg"] };
-const STAGES = ["Yumurta", "Bebek", "Genç", "Yetişkin"];
+const LOG = { feed: ["Meal", "bowl-food"], play: ["Playtime", "tennis-ball"], clean: ["Clean-up", "broom"], warm: ["Warmed up", "fire"], egg: ["An egg arrived", "egg"] };
+const STAGES = ["Egg", "Baby", "Teen", "Adult"];
 
 const meterOf = (m, rate, now) => Math.ceil(Math.max(0, Math.min(100, m.v - Math.max(0, now - (m.at || now)) / (rate * H) * 100)) / 10) * 10;   // in steps of 10, so the picture changes only at the steps that timeline draws. In the egg (at is ahead) it waits
 const stepsOf = (m, rate) => Array.from({ length: 10 }, (_, k) => (m.at || 0) + (m.v - k * 10) / 100 * rate * H + 1000);   // when the meter falls to each step
@@ -45,7 +45,7 @@ const hourOf = ctx => Number(formatOf("en-US", { timeZone: ctx.timeZone, hour: "
 const ageOf = ctx => dayOf(ctx.now, ctx.timeZone) - dayOf(ctx.state.born || ctx.now, ctx.timeZone);
 const stageOf = ctx => { const a = ageOf(ctx); return a < 1 ? 0 : a < 3 ? 1 : a < 7 ? 2 : 3; };   // day 1 egg, 2-3 baby, 4-7 teen, then adult
 const fresh = ctx => ctx.state.say && ctx.now - ctx.state.sayAt < 60000;
-const titleOf = ctx => { const m = moodOf(ctx); return m === "egg" ? "Yumurta" : kindOf(ctx.state)[0] + " " + SHORT[m]; };   // the egg keeps its secret
+const titleOf = ctx => { const m = moodOf(ctx); return m === "egg" ? "Egg" : kindOf(ctx.state)[0] + " is " + SHORT[m]; };   // the egg keeps its secret
 const moodOf = ctx => { if (gone(ctx)) return "gone"; if (!stageOf(ctx)) return "egg"; const h = hourOf(ctx), f = food(ctx), j = joy(ctx), p = poops(ctx);
   if ((h >= 23 || h < 7) && !fresh(ctx)) return "sleep";
   return f < 40 ? "hungry" : p >= 2 ? "dirty" : j < 40 ? "sad" : f >= 70 && j >= 70 && p === 0 ? "happy" : "fine"; };
@@ -54,7 +54,7 @@ const hatch = ctx => { const s = ctx.state; if (s.born) return;
   const kind = pool[Math.floor(ctx.now / 1000) % pool.length];   // a new egg brings a Pofu you have not met yet
   const d = new Date(ctx.now), out = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();   // it hatches at midnight; the meters start then
   Object.assign(s, { kind, met: [...met, kind].filter((k, i, a) => a.indexOf(k) === i), born: ctx.now, food: { v: 60, at: out }, joy: { v: 50, at: out }, cleanAt: out, log: [{ k: "egg", at: ctx.now }], days: {}, say: "", sayAt: 0, hop: 0 }); };
-const busy = ctx => { hatch(ctx); if (gone(ctx)) return true; if (!stageOf(ctx)) { note(ctx, null, "Önce çatlasın"); return true; } return false; };
+const busy = ctx => { hatch(ctx); if (gone(ctx)) return true; if (!stageOf(ctx)) { note(ctx, null, "Still an egg"); return true; } return false; };
 const note = (ctx, k, say) => { const s = ctx.state; s.say = say; s.sayAt = ctx.now; s.hop = s.hop === 1 ? -1 : 1; if (!k) return;
   s.log = [{ k, at: ctx.now }, ...s.log].slice(0, 12);
   const today = dayOf(ctx.now, ctx.timeZone); s.days[today] = (s.days[today] || 0) + 1;
@@ -97,7 +97,7 @@ const eggOf = (b, c) => ZStack({ align: "bottom", width: b, height: b, label: "Y
   Circle({ fill: "#FFFFFF73", width: b * .1, height: b * .1, offset: { x: b * .06, y: -b * .62 } }));
 const pet = (ctx, d) => { const mood = moodOf(ctx), L = stageOf(ctx), b = d * [.72, .72, .8, .88][L], n = mood === "gone" || mood === "egg" ? 0 : poops(ctx), [name, c, top, kw, kh, kr] = kindOf(ctx.state), bh = b * kh;
   const body = mood === "gone"
-    ? Ellipse({ fill: { color: INK, opacity: 0.15 }, width: b * .6, height: b * .78, label: "Boş yuva" })
+    ? Ellipse({ fill: { color: INK, opacity: 0.15 }, width: b * .6, height: b * .78, label: "Empty nest" })
     : mood === "egg" ? eggOf(b, c)
     : ZStack({ align: "top", width: b, height: b, label: name + " " + SHORT[mood] }, topOf(top, L, b, bh, c),
       VStack({ ...FULL, frameAlign: "bottom" }, HStack({ spacing: b * .3 }, Capsule({ fill: c, width: b * .2, height: b * .14 }), Capsule({ fill: c, width: b * .2, height: b * .14 }))),
@@ -108,11 +108,11 @@ const pet = (ctx, d) => { const mood = moodOf(ctx), L = stageOf(ctx), b = d * [.
     animation: { curve: "bouncy", value: hop } }, body);
   const e = EMOTE[mood], bub = 28;
   return ZStack({ align: "bottomTrailing", width: d, height: d }, ZStack({ align: "bottomLeading", width: d, height: d }, drawn),   // leaves the top right free for the bubble
-    HStack({ spacing: 2, hidden: !n, label: n + " kaka" }, Array.from({ length: Math.max(1, n) }, () => poop(d * .16))),
+    HStack({ spacing: 2, hidden: !n, label: n === 1 ? "1 poop" : n + " poops" }, Array.from({ length: Math.max(1, n) }, () => poop(d * .16))),
     VStack({ ...FULL, frameAlign: "topTrailing", offset: { x: 16, y: -6 } }, Icon(e || "heart", { font: 17, style: "fill", color: "accent", width: bub, height: bub, background: { light: "#F4F4F4", dark: "#2C2C2C" }, clip: "circle", hidden: !e, label: SHORT[mood], effect: { value: mood } }))); };
 const meter = (label, v, bw) => HStack({ spacing: 8, height: 16 }, second(label, 13, { width: 66, frameAlign: "leading" }),
   ZStack({ align: "leading", width: bw, height: 8, label: label + " %" + Math.round(v) }, Capsule({ fill: { color: INK, opacity: 0.15 } }), Capsule({ fill: "accent", width: Math.max(8, bw * v / 100), hidden: v <= 0 })));
-const meters = (ctx, bw) => VStack({ align: "leading", spacing: 6 }, meter("Tokluk", food(ctx), bw), meter("Neşe", joy(ctx), bw), meter("Temizlik", clean(ctx), bw));
+const meters = (ctx, bw) => VStack({ align: "leading", spacing: 6 }, meter("Food", food(ctx), bw), meter("Joy", joy(ctx), bw), meter("Clean", clean(ctx), bw));
 const clock = (ctx, ms) => formatOf(ctx.locale, { weekday: "short", hour: "numeric", minute: "2-digit", hour12: ctx.units.hours === 12, timeZone: ctx.timeZone }).format(new Date(ms));
 
 widget = {
@@ -127,31 +127,31 @@ widget = {
     out.push(ctx.state.sayAt + 4000);   // the tip of a tap springs back after 4 s
     return [...new Set(out)].filter(a => a > ctx.now && a < ctx.now + 2 * DAY).sort((a, b) => a - b).slice(0, 24).map(a => ({ at: a, state: { hop: 0 } })); },
   actions: {
-    feed(ctx) { if (busy(ctx)) return; const f = food(ctx); if (f > 90) return note(ctx, null, "Tokum!"); ctx.state.food = { v: Math.min(100, f + 40), at: ctx.now }; note(ctx, "feed", "Nefis!"); },
-    play(ctx) { if (busy(ctx)) return; const f = food(ctx); if (f < 10) return note(ctx, null, "Aç kaldım!");
-      ctx.state.joy = { v: Math.min(100, joy(ctx) + 35), at: ctx.now }; ctx.state.food = { v: Math.max(0, f - 5), at: ctx.now }; note(ctx, "play", "Yaşasın!"); },
-    clean(ctx) { if (busy(ctx)) return; if (!poops(ctx)) return note(ctx, null, "Temiz zaten"); ctx.state.cleanAt = ctx.now; note(ctx, "clean", "Pırıl!"); },
-    warm(ctx) { hatch(ctx); if (stageOf(ctx)) return; const j = ctx.state.joy; if (j.v >= 100) return note(ctx, null, "Sıcacık!");   // a warm egg hatches a happier baby
-      ctx.state.joy = { v: Math.min(100, j.v + 10), at: j.at }; note(ctx, "warm", "Kıpırdadı!"); },
+    feed(ctx) { if (busy(ctx)) return; const f = food(ctx); if (f > 90) return note(ctx, null, "I'm full!"); ctx.state.food = { v: Math.min(100, f + 40), at: ctx.now }; note(ctx, "feed", "Yum!"); },
+    play(ctx) { if (busy(ctx)) return; const f = food(ctx); if (f < 10) return note(ctx, null, "Too hungry!");
+      ctx.state.joy = { v: Math.min(100, joy(ctx) + 35), at: ctx.now }; ctx.state.food = { v: Math.max(0, f - 5), at: ctx.now }; note(ctx, "play", "Wheee!"); },
+    clean(ctx) { if (busy(ctx)) return; if (!poops(ctx)) return note(ctx, null, "Already clean"); ctx.state.cleanAt = ctx.now; note(ctx, "clean", "Sparkly!"); },
+    warm(ctx) { hatch(ctx); if (stageOf(ctx)) return; const j = ctx.state.joy; if (j.v >= 100) return note(ctx, null, "Toasty!");   // a warm egg hatches a happier baby
+      ctx.state.joy = { v: Math.min(100, j.v + 10), at: j.at }; note(ctx, "warm", "It wiggled!"); },
     again(ctx) { ctx.state.born = 0; hatch(ctx); },
   },
   render(ctx) { const W = ctx.width, Hh = ctx.height, f = ctx.family, s = ctx.state, mood = moodOf(ctx), dead = mood === "gone", egg0 = mood === "egg", stop = dead || egg0;
     const word = fresh(ctx) && !dead ? s.say : titleOf(ctx), root = { ...base, design: "rounded" }, w = W - 40, h = Hh - 40, d = 36;
-    const sub = dead ? "Yuva boş" : egg0 ? "Yarın çatlar" : STAGES[stageOf(ctx)] + " · " + (ageOf(ctx) + 1) + ". gün";
+    const sub = dead ? "Empty nest" : egg0 ? "Hatches tomorrow" : STAGES[stageOf(ctx)] + " · day " + (ageOf(ctx) + 1);
     const key = (action, icon, label, isMain) => Button({ action, style: "plain", hidden: stop }, Icon(icon, { label, font: 17, width: d, height: d, clip: "circle",
       ...(isMain ? { style: "fill", color: P("#FFFFFF", "#1F1F1F"), background: INK } : { style: "bold", color: INK, border: { color: { color: INK, opacity: 0.2 }, width: 1 } }) }));
-    const keys = [key("feed", "bowl-food", "Besle", true), key("play", "tennis-ball", "Oyna"), key("clean", "broom", "Temizle")];
-    const egg = (o, tight) => egg0 ? main("Isıt", "warm", undefined, { icon: "fire", ...(tight ? { height: d } : {}), ...o })   // the egg's only button; after it is gone, a new egg
-      : main("Yeni yumurta", "again", undefined, tight ? { font: 13, padding: { horizontal: 12 }, ...o } : { icon: "egg", ...o });
+    const keys = [key("feed", "bowl-food", "Feed", true), key("play", "tennis-ball", "Play"), key("clean", "broom", "Clean")];
+    const egg = (o, tight) => egg0 ? main("Warm", "warm", undefined, { icon: "fire", ...(tight ? { height: d } : {}), ...o })   // the egg's only button; after it is gone, a new egg
+      : main("New egg", "again", undefined, tight ? { font: 13, padding: { horizontal: 12 }, ...o } : { icon: "egg", ...o });
     if (f === "small") { const top = h + 4 - d - 8;
       return VStack({ ...root, spacing: 8 }, VStack({ spacing: 4, height: top, maxWidth: "infinity" }, t(word, 20, "bold", { ...LEFT, height: 24, minScale: 0.7, contentTransition: "interpolate" }), pet(ctx, top - 28)),
         stop ? egg({ height: d, maxWidth: "infinity", margin: { horizontal: -4, bottom: -4 } }, true)
-          : HStack({ spacing: 8, height: d, margin: { horizontal: -4, bottom: -4 } }, main("Besle", "feed", undefined, { height: d, padding: { horizontal: 12 }, maxWidth: "infinity" }),
+          : HStack({ spacing: 8, height: d, margin: { horizontal: -4, bottom: -4 } }, main("Feed", "feed", undefined, { height: d, padding: { horizontal: 12 }, maxWidth: "infinity" }),
             poops(ctx) ? keys[2] : keys[1])); }   // small: Feed, and beside it what Pofu needs now: Clean when there is a mess, else Play
     if (f === "medium") { const pd = 96, bw = w - pd - 16 - d - 16 - 74;
       return HStack({ ...root, spacing: 16 }, pet(ctx, pd),
-        VStack({ align: "leading", spacing: 6, ...FULL, frameAlign: "leading" }, t(fresh(ctx) && !dead ? s.say : egg0 ? "Yumurta" : SHORT[mood][0].toLocaleUpperCase("tr") + SHORT[mood].slice(1), 28, "bold", { minScale: 0.7, contentTransition: "interpolate" }),
-          second(stop ? sub : kindOf(s)[0] + " · " + (ageOf(ctx) + 1) + ". gün", 15), Spacer({ minLength: 0 }),
+        VStack({ align: "leading", spacing: 6, ...FULL, frameAlign: "leading" }, t(fresh(ctx) && !dead ? s.say : egg0 ? "Egg" : SHORT[mood][0].toUpperCase() + SHORT[mood].slice(1), 28, "bold", { minScale: 0.7, contentTransition: "interpolate" }),
+          second(stop ? sub : kindOf(s)[0] + " · day " + (ageOf(ctx) + 1), 15), Spacer({ minLength: 0 }),
           stop ? egg({ height: d, maxWidth: "infinity" }, true) : meters(ctx, bw)),
         VStack({ spacing: (h + 8 - 3 * d) / 2, width: d, margin: { vertical: -4, trailing: -4 }, hidden: stop }, keys)); }
     // large, extraLarge, extraWide
@@ -159,17 +159,17 @@ widget = {
     const hero = HStack({ spacing: 16, height: top, maxWidth: "infinity" }, pet(ctx, top),
       VStack({ align: "leading", spacing: 6, ...LEFT }, t(word, 20, "bold", { contentTransition: "interpolate" }), second(sub, 15), Spacer({ minLength: 0 }), stop ? null : meters(ctx, cw - top - 16 - 74)));
     const buttons = HStack({ spacing: 8, height: 40, margin: { horizontal: -4 } }, stop ? egg({ maxWidth: "infinity" })
-      : [main("Besle", "feed", undefined, { icon: "bowl-food", maxWidth: "infinity" }), quiet("Oyna", "play", undefined, { height: 40 }), quiet("Temizle", "clean", undefined, { height: 40 })]);
+      : [main("Feed", "feed", undefined, { icon: "bowl-food", maxWidth: "infinity" }), quiet("Play", "play", undefined, { height: 40 }), quiet("Clean", "clean", undefined, { height: 40 })]);
     const edge = wide ? { cornerRadius: "concentric" } : { margin: { horizontal: -4 } };
     const hm = ms => formatOf(ctx.locale, { hour: "numeric", minute: "2-digit", hour12: ctx.units.hours === 12, timeZone: ctx.timeZone }).format(new Date(ms));
     const cell = (a, b) => VStack({ align: "leading", spacing: 6, ...LEFT }, second(a, 13), t(b, 15, "semibold"));
     const hungryAt = (s.food.at || ctx.now) + (s.food.v - 40) / 100 * FOOD_H * H, meals = s.log.filter(e => e.k === "feed" && dayOf(e.at, ctx.timeZone) === dayOf(ctx.now, ctx.timeZone)).length;
-    const now = box({ height: 70, maxWidth: "infinity", ...edge }, HStack({ spacing: 8 }, cell("Öğün", String(meals)), cell("Acıkır", stop ? "–" : hungryAt <= ctx.now ? "Şimdi" : hm(hungryAt)), cell("Pofular", (s.met || [0]).length + "/9")));
-    const today = dayOf(ctx.now, ctx.timeZone), strip = box({ height: 70, maxWidth: "infinity", ...edge }, second("Son 14 gün bakım", 13),
-      Dots({ data: Array.from({ length: 14 }, (_, i) => Math.min(1, (s.days[today - 13 + i] || 0) / 4)), columns: 14, gap: 0.3, color: "accent", today: 13, maxWidth: "infinity", height: 18, label: "Son 14 günün bakımı" }));
+    const now = box({ height: 70, maxWidth: "infinity", ...edge }, HStack({ spacing: 8 }, cell("Meals today", String(meals)), cell("Hungry at", stop ? "–" : hungryAt <= ctx.now ? "Now" : hm(hungryAt)), cell("Pofus met", (s.met || [0]).length + "/9")));
+    const today = dayOf(ctx.now, ctx.timeZone), strip = box({ height: 70, maxWidth: "infinity", ...edge }, second("Care, last 14 days", 13),
+      Dots({ data: Array.from({ length: 14 }, (_, i) => Math.min(1, (s.days[today - 13 + i] || 0) / 4)), columns: 14, gap: 0.3, color: "accent", today: 13, maxWidth: "infinity", height: 18, label: "Care over the last 14 days" }));
     const listRoom = (wide ? h + 4 - 2 * (70 + 16) : h + 4 - top - 16 - 40 - 16 - (xl ? 2 * (70 + 16) : 0)) - 32, n = Math.max(1, Math.min(Math.floor(listRoom / 36), Math.max(3, s.log.length))), rh = listRoom / n - 2;
     const row = e => HStack({ spacing: 12, height: rh, maxWidth: "infinity" }, Icon(LOG[e.k][1], { font: 17, color: "accent" }), t(LOG[e.k][0], 15, "semibold", LEFT), second(clock(ctx, e.at), 15, { fixedSize: true }));
-    const diary = List({ id: "diary", spacing: 2 }, Header({ height: 24 }, t("Günlük", 17, "semibold", { ...LEFT, minScale: 0.8 })), s.log.map(row));
+    const diary = List({ id: "diary", spacing: 2 }, Header({ height: 24 }, t("Diary", 17, "semibold", { ...LEFT, minScale: 0.8 })), s.log.map(row));
     if (wide) return HStack({ ...root, spacing: 32, padding: { horizontal: 4, top: 4 } },
       VStack({ spacing: 16, width: cw, maxHeight: "infinity" }, hero, Spacer({ minLength: 0 }), buttons),
       VStack({ spacing: 16, width: cw, maxHeight: "infinity" }, strip, now, diary));
@@ -177,12 +177,12 @@ widget = {
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
-    circular: ctx => Gauge({ value: Math.round(food(ctx)), min: 0, max: 100, valueLabel: String(Math.round(food(ctx))), label: "Tok", style: "circularCapacity" }),
+    circular: ctx => Gauge({ value: Math.round(food(ctx)), min: 0, max: 100, valueLabel: String(Math.round(food(ctx))), label: "Food", style: "circularCapacity" }),
     rectangular: ctx => VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
-      Text(moodOf(ctx) === "egg" ? "Yumurta" : kindOf(ctx.state)[0], { font: 15, weight: "semibold" }), Text((moodOf(ctx) === "egg" ? "yarın çatlar" : SHORT[moodOf(ctx)]) + " · tokluk %" + Math.round(food(ctx)), { font: 15, lineLimit: 1, minScale: 0.6 }),
+      Text(moodOf(ctx) === "egg" ? "Egg" : kindOf(ctx.state)[0], { font: 15, weight: "semibold" }), Text((moodOf(ctx) === "egg" ? "hatches tomorrow" : SHORT[moodOf(ctx)]) + " · food " + Math.round(food(ctx)) + "%", { font: 15, lineLimit: 1, minScale: 0.6 }),
       Progress({ value: Math.round(food(ctx)), total: 100 })),
-    inline: ctx => Text(titleOf(ctx) + " · %" + Math.round(food(ctx))),
+    inline: ctx => Text(titleOf(ctx) + " · " + Math.round(food(ctx)) + "%"),
   },
   control: ctx => { const last = (ctx.state.log || []).find(e => e.k === "feed");
-    return { title: "Besle", value: last ? "Yedi " + formatOf(ctx.locale, { hour: "numeric", minute: "2-digit", timeZone: ctx.timeZone }).format(new Date(last.at)) : "Henüz yemedi", icon: "paw-print", action: "feed" }; },
+    return { title: "Feed", value: last ? "Ate " + formatOf(ctx.locale, { hour: "numeric", minute: "2-digit", timeZone: ctx.timeZone }).format(new Date(last.at)) : "Not fed yet", icon: "paw-print", action: "feed" }; },
 };
