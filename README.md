@@ -20,6 +20,15 @@ Remember those 90s keychain pets? You'd check them under your desk at school, pa
 
 **Pofu brings that feeling back as a modern iOS widget.** You never open an app. The whole game happens on your Home Screen. Tap **Feed** on the widget, see the face change, done. Your pet gets hungry, bored and messy over time, even while your phone sits in your pocket.
 
+## Egg → Baby → Teen → Adult
+
+Every Pofu starts as an **egg in its own color**. Day one you can only **warm** it (a warm egg hatches a happier baby). At midnight it hatches, and what grows on its head grows with it: one antenna becomes two, then three longer ones. Tiny ears turn into big bunny ears. A single leaf becomes a sprout with a flower.
+
+| Egg · day 1 | Baby · days 2–3 | Teen · days 4–7 | Adult · day 8+ |
+|:-:|:-:|:-:|:-:|
+
+<img src="docs/evrim.png" width="620" alt="All 9 Pofus at 4 life stages: egg, baby, teen, adult">
+
 ## It has moods. It has needs. It judges you.
 
 <img src="docs/duygular.png" alt="Moods: hungry, bored, dirty, asleep, dark mode">
@@ -36,7 +45,8 @@ Leave it hungry for a whole day and Pofu **leaves**. All you get is an empty nes
 
 ## How it plays
 
-- **Grows up.** Baby (days 1–3), then Teen (days 4–7), then Adult. It gets bigger as it grows.
+- **Grows up.** Egg, Baby, Teen, then Adult. It gets bigger and its head detail grows at every stage.
+- **Moves.** Every tap makes Pofu hop and tilt, then spring back. Hatching pops it in with a scale animation and the mood bubble bounces. These are real WidgetKit transitions, not a video.
 - **9 characters.** Each one has its own color and silhouette: bunny ears, a leaf sprout, horns, an antenna, cat ears, a hair tuft…
 - **Lives between taps.** The widget plans its next mood changes in advance, so Pofu gets hungry on its own while Claude is closed.
 - **Every size is a different view:**
@@ -69,7 +79,7 @@ All characters live in one array in [`widget.js`](widget.js):
 ["Mofu", "#5AA9F0", "bunny", .9, .72, .38],
 ```
 
-Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `antenna`, `cat`, `tuft`, `none`), then open a PR. **The best new Pofu gets merged.** Got an idea but don't code? Open an issue and describe your Pofu.
+Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `antenna`, `cat`, `tuft`, `blocks`, `spout`), or draw a new top in `topOf()` that grows over 3 stages. Then open a PR. **The best new Pofu gets merged.** Got an idea but don't code? Open an issue and describe your Pofu.
 
 ## Under the hood
 
@@ -88,7 +98,8 @@ Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `
 
 - **9 karakter:** Pofu, Mofu, Lofu, Tofu, Bofu, Zofu, Kofu, Nofu, Rofu. Her yeni yumurtadan henüz tanışmadığın biri çıkar.
 - **Ruh hâlleri:** aç, sıkılmış, kirli, uykuda ya da mutlu. Her birinin kendi yüzü ve başının üstünde bir duygu balonu var.
-- **Büyür:** bebek, genç, yetişkin.
+- **Yumurtadan yetişkine:** İlk gün kendi renginde bir yumurtadır, sadece ısıtabilirsin. Gece yarısı çatlar, sonra sırayla bebek, genç ve yetişkin olur. Her evrede kafasındaki detay büyür: 1 anten 2'ye, sonra 3 uzun antene çıkar.
+- **Hareket eder:** Her dokunuşta zıplayıp sallanır, yumurtadan çıkarken büyüyerek belirir.
 - **Her boyutta başka bir görünüm:** küçük, orta, büyük ve ekstra büyük. Kilit ekranı ve Denetim Merkezi'nde de var.
 - **Kurulum:** iOS 26.4 ve üstü ile en yeni Claude uygulaması gerekiyor. `widget.js` ve `widget.json` dosyalarını Claude'a ver ve "bunu ana ekran widget'ım yap" de.
 
