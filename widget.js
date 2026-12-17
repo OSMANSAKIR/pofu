@@ -77,7 +77,8 @@ const topOf = (top, L, b, bh, c) => { const y = b - b * .08 - bh, at = n => [0, 
   const many = (n, sp, node, up) => HStack({ align: "bottom", spacing: sp, offset: { y: y - up } }, Array.from({ length: n }, (_, i) => node(i)));
   return { ears: () => { const r = at([.12, .17, .23]); return two(b * .34, () => Circle({ fill: c, width: r, height: r, offset: { y: -r * .45 } })); },
     bunny: () => { const l = at([.14, .22, .3]); return two(b * .2, () => Capsule({ fill: c, width: b * .13, height: l, offset: { y: -l * .6 } })); },
-    cat: () => { const s = at([.13, .18, .24]); return two(b * .26, () => ZStack({ offset: { y: -s * .7 } }, tri(s, s * .9, c))); },
+    cat: () => { const s = at([.14, .2, .26]);   // the base sinks into the head and each ear tips outward, so it grows from the head, not floats above it
+      return HStack({ spacing: b * .12, offset: { y } }, [-1, 1].map(k => ZStack({ align: "bottom", offset: { y: -s * .7 }, rotation: k * 12 }, tri(s, s, c), ZStack({ offset: { y: -s * .34 } }, tri(s * .38, s * .38, "#D9568C"))))); },
     horns: () => { const l = at([.08, .13, .2]); return two(b * .36, () => ZStack({ offset: { y: -l * .75 } }, tri(l * .7, l, "#E3A72F"))); },
     antenna: () => { const l = at([.05, .08, .11]); return many(L, b * .1, () => VStack({ spacing: 0 }, Circle({ fill: c, width: b * .1, height: b * .1 }), Capsule({ fill: P("#2A1A14", "#E8E2D8"), width: b * .03, height: l })), l + b * .08); },
     sprout: () => { const l = at([.08, .11, .14]), g = "#2E8B45";

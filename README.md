@@ -6,9 +6,9 @@
 
 **Feed it. Play with it. Clean up after it. Forget it for a day and it's gone.**
 
-<img src="docs/pofular.png" width="560" alt="9 Pofu characters: Pofu, Mofu, Lofu, Tofu, Bofu, Zofu, Kofu, Nofu, Rofu">
+<img src="docs/pofu-promo.gif" width="300" alt="Pofu promo: Claude builds a Home Screen widget, an egg hatches into Zofu, it grows three antennae, gets hungry and gets fed">
 
-*9 characters to meet. Every egg hatches one you haven't met yet. Can you collect all 9?*
+**▶ [Watch the 28-second video (MP4, 1080×1920)](docs/pofu-promo.mp4)**
 
 [Türkçe](#türkçe) · [How it plays](#how-it-plays) · [Get your own](#get-your-own) · [Add a 10th Pofu](#add-a-10th-pofu)
 
@@ -19,6 +19,16 @@
 Remember those 90s keychain pets? You'd check them under your desk at school, panic when they got hungry, and cry when they ran away.
 
 **Pofu brings that feeling back as a modern iOS widget.** You never open an app. The whole game happens on your Home Screen. Tap **Feed** on the widget, see the face change, done. Your pet gets hungry, bored and messy over time, even while your phone sits in your pocket.
+
+It's built on **Claude's Home Screen widgets**, which launched on December 14, 2026. You describe a widget and Claude builds it. We asked for a pet.
+
+<div align="center">
+
+<img src="docs/pofular.png" width="560" alt="9 Pofu characters: Pofu, Mofu, Lofu, Tofu, Bofu, Zofu, Kofu, Nofu, Rofu">
+
+*9 characters to meet. Every egg hatches one you haven't met yet. Can you collect all 9?*
+
+</div>
 
 ## Egg → Baby → Teen → Adult
 
@@ -64,9 +74,11 @@ Leave it hungry for a whole day and Pofu **leaves**. All you get is an empty nes
 
 Pofu is a **Claude widget**. Widgets in the Claude iOS app are written in a few hundred lines of JavaScript, and Claude publishes them to your Home Screen.
 
-1. You need **iOS 26.4+** and the latest **Claude** app.
+1. You need **iOS 26.4+**, the latest **Claude** app, and a plan that has widgets (they're in beta on Pro, Max and Ultra).
 2. In Claude, attach [`widget.js`](widget.js) and [`widget.json`](widget.json), then ask: *"Make this my Home Screen widget."*
 3. Add Claude's **Widgets** widget to your Home Screen and choose Pofu.
+
+> The widget's own labels are in **Turkish** (*Besle* = Feed, *Oyna* = Play, *Temizle* = Clean). Want English? Add *"…and translate its labels to English"* to your message in step 2.
 
 > The widget can't send notifications or play sounds (iOS widgets can't). Pofu won't buzz you. You'll just catch it looking hungry. That's honestly more stressful.
 
@@ -86,6 +98,7 @@ Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `
 - **No server, no data.** Every meter is worked out from the time of your last tap (`ctx.now`), so nothing needs to tick in the background.
 - **Fits in a widget.** The meters move in steps of 10%. The widget renders those steps ahead of time (24 entries a day), which keeps it inside iOS's memory limit.
 - **Hand drawn in code.** Each Pofu is built from a few shapes (rounded rectangles, circles, one face `Path`). There are no image files.
+- **The video is code too.** [`video/`](video) holds one HTML file with a single GSAP timeline. Every Pofu in it is drawn as SVG from the same shapes as the widget. [`render.mjs`](video/render.mjs) steps the timeline frame by frame in headless Chrome and ffmpeg turns the frames into the MP4. To render it yourself: `cd video && npm install && npm run render`.
 - Icons are [Phosphor Icons](https://phosphoricons.com) (MIT), drawn by the host app.
 
 ---
@@ -94,14 +107,14 @@ Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `
 
 ## Türkçe
 
-**Pofu, iPhone ana ekranında yaşayan bir cep hayvanı.** Uygulama açmazsın, oyunun tamamı widget'ın içinde. Beslersin, oynarsın, temizlersin. Bir gün unutursan çekip gider.
+**Pofu, iPhone ana ekranında yaşayan bir cep hayvanı.** Uygulama açmazsın, oyunun tamamı widget'ın içinde. Beslersin, oynarsın, temizlersin. Bir gün unutursan çekip gider. Claude'un 14 Aralık 2026'da gelen ana ekran widget özelliğiyle yapıldı. [28 saniyelik tanıtım videosu](docs/pofu-promo.mp4) da kodla üretildi (`video/` klasörü).
 
 - **9 karakter:** Pofu, Mofu, Lofu, Tofu, Bofu, Zofu, Kofu, Nofu, Rofu. Her yeni yumurtadan henüz tanışmadığın biri çıkar.
 - **Ruh hâlleri:** aç, sıkılmış, kirli, uykuda ya da mutlu. Her birinin kendi yüzü ve başının üstünde bir duygu balonu var.
 - **Yumurtadan yetişkine:** İlk gün kendi renginde bir yumurtadır, sadece ısıtabilirsin. Gece yarısı çatlar, sonra sırayla bebek, genç ve yetişkin olur. Her evrede kafasındaki detay büyür: 1 anten 2'ye, sonra 3 uzun antene çıkar.
 - **Hareket eder:** Her dokunuşta zıplayıp sallanır, yumurtadan çıkarken büyüyerek belirir.
 - **Her boyutta başka bir görünüm:** küçük, orta, büyük ve ekstra büyük. Kilit ekranı ve Denetim Merkezi'nde de var.
-- **Kurulum:** iOS 26.4 ve üstü ile en yeni Claude uygulaması gerekiyor. `widget.js` ve `widget.json` dosyalarını Claude'a ver ve "bunu ana ekran widget'ım yap" de.
+- **Kurulum:** iOS 26.4 ve üstü, en yeni Claude uygulaması ve widget'ların açık olduğu bir plan (beta: Pro, Max, Ultra) gerekiyor. `widget.js` ve `widget.json` dosyalarını Claude'a ver ve "bunu ana ekran widget'ım yap" de.
 
 Beğendiysen ⭐ bırak, Pofu'nun ekran görüntüsünü paylaş, yeni bir Pofu fikrini issue olarak aç.
 

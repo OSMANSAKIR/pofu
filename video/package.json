@@ -1,0 +1,7 @@
+{
+  "name": "pofu-promo-video",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs out" },
+  "devDependencies": { "playwright-core": "^1.57.0" }
+}

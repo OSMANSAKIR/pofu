@@ -7,3 +7,6 @@ look.json
 .DS_Store
 .rounds.json
 kept/
+video/node_modules/
+video/out/
+video/package-lock.json
