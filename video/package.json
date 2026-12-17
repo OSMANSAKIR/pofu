@@ -2,6 +2,11 @@
   "name": "pofu-promo-video",
   "private": true,
   "type": "module",
-  "scripts": { "render": "node render.mjs out" },
-  "devDependencies": { "playwright-core": "^1.57.0" }
+  "scripts": {
+    "music": "node music.mjs out",
+    "render": "node music.mjs out && node render.mjs out && node render.mjs out --aspect=4x3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  }
 }

@@ -8,7 +8,7 @@
 
 <img src="docs/pofu-promo.gif" width="300" alt="Pofu promo: an egg lands in a Home Screen widget, hatches into Zofu, grows three antennae, gets hungry and gets fed">
 
-**▶ [Watch the 24-second video (MP4, 1080×1920)](docs/pofu-promo.mp4)**
+**▶ Watch the 24-second video:** [vertical 9:16](docs/pofu-promo.mp4) · [landscape 4:3](docs/pofu-promo-4x3.mp4) (MP4, with sound)
 
 [Türkçe](#türkçe) · [How it plays](#how-it-plays) · [Get your own](#get-your-own) · [Add a 10th Pofu](#add-a-10th-pofu)
 
@@ -96,7 +96,7 @@ Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `
 - **No server, no data.** Every meter is worked out from the time of your last tap (`ctx.now`), so nothing needs to tick in the background.
 - **Fits in a widget.** The meters move in steps of 10%. The widget renders those steps ahead of time (24 entries a day), which keeps it inside iOS's memory limit.
 - **Hand drawn in code.** Each Pofu is built from a few shapes (rounded rectangles, circles, one face `Path`). There are no image files.
-- **The video is code too.** [`video/`](video) holds one HTML file with a single GSAP timeline. Every Pofu in it is drawn as SVG from the same shapes as the widget. [`render.mjs`](video/render.mjs) steps the timeline frame by frame in headless Chrome, and ffmpeg turns the frames into the MP4. To render it yourself: `cd video && npm install && npm run render`.
+- **The video is code too.** [`video/`](video) holds one HTML file with a single GSAP timeline; `?aspect=4x3` lays the same film out in landscape. Every Pofu in it is drawn as SVG from the same shapes as the widget. [`render.mjs`](video/render.mjs) steps the timeline frame by frame in headless Chrome, and ffmpeg turns the frames into the MP4. The lo-fi soundtrack is synthesized too ([`music.mjs`](video/music.mjs): electric-piano chords, brushed drums, kalimba, vinyl crackle), and its bars are timed so the egg hatches on the downbeat. To render both versions yourself: `cd video && npm install && npm run render`.
 - Icons are [Phosphor Icons](https://phosphoricons.com) (MIT), drawn by the host app.
 
 ---
@@ -105,7 +105,7 @@ Pick a name, a color, and one of the tops (`ears`, `bunny`, `sprout`, `horns`, `
 
 ## Türkçe
 
-**Pofu, iPhone ana ekranında yaşayan bir cep hayvanı.** Uygulama açmazsın, oyunun tamamı widget'ın içinde. Beslersin, oynarsın, temizlersin. Bir gün unutursan çekip gider. Claude'un ana ekran widget'ı olarak çalışır. [24 saniyelik tanıtım videosu](docs/pofu-promo.mp4) da kodla üretildi (`video/` klasörü).
+**Pofu, iPhone ana ekranında yaşayan bir cep hayvanı.** Uygulama açmazsın, oyunun tamamı widget'ın içinde. Beslersin, oynarsın, temizlersin. Bir gün unutursan çekip gider. Claude'un ana ekran widget'ı olarak çalışır. 24 saniyelik tanıtım videosu ([dikey](docs/pofu-promo.mp4) · [4:3](docs/pofu-promo-4x3.mp4)) ve müziği de kodla üretildi (`video/` klasörü).
 
 - **9 karakter:** Pofu, Mofu, Lofu, Tofu, Bofu, Zofu, Kofu, Nofu, Rofu. Her yeni yumurtadan henüz tanışmadığın biri çıkar.
 - **Ruh hâlleri:** aç, sıkılmış, kirli, uykuda ya da mutlu. Her birinin kendi yüzü ve başının üstünde bir duygu balonu var.
