@@ -1,7 +1,20 @@
 {
   "name": "pofu-promo-video",
   "private": true,
-  "type": "module",
-  "scripts": { "render": "node render.mjs out" },
-  "devDependencies": { "playwright-core": "^1.57.0" }
+  "scripts": {
+    "music": "node scripts/music.mjs",
+    "studio": "remotion studio",
+    "still": "remotion still Promo out/still.png --props=props/pofu.json --frame=240",
+    "render": "node scripts/music.mjs && remotion render Promo out/pofu-promo.mp4 --props=props/pofu.json",
+    "gif": "remotion render Promo out/pofu-promo.gif --codec=gif --scale=0.3 --every-nth-frame=2 --props=props/pofu.json"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  }
 }

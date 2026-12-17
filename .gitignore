@@ -10,3 +10,4 @@ kept/
 video/node_modules/
 video/out/
 video/package-lock.json
+video/public/

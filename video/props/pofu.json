@@ -1,0 +1,9 @@
+{
+  "tag": "NEW · Claude for iPhone",
+  "hook": ["Claude can now build", "Home Screen", "widgets."],
+  "ask": "Make me a tamagotchi-style pet I can only take care of from my Home Screen widget.",
+  "reply": "Meet Pofu. It lives on your Home Screen.",
+  "endLines": ["A pocket pet for your", "iPhone Home Screen."],
+  "builtWith": "Built with Claude's new Home Screen widgets",
+  "url": "github.com/OSMANSAKIR/pofu"
+}

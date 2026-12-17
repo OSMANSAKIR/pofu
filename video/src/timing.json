@@ -1,0 +1,26 @@
+{
+  "fps": 30,
+  "duration": 24,
+  "bpm": 120,
+  "drop": 8.0,
+  "endCard": 19.0,
+  "loopSeam": 23.4,
+  "cuts": [0, 2.5, 5.5, 8.0, 9.0, 10.5, 12.0, 13.5, 14.5, 16.5, 18.0, 19.0],
+  "taps": [5.25, 6.75, 12.35],
+  "grow": [9.5, 10.0],
+  "moods": [13.625, 13.875, 14.125, 14.375],
+  "tiles": [14.625, 14.75, 14.875, 15.0, 15.125, 15.25, 15.375, 15.5, 15.625],
+  "captions": [
+    { "from": 0.5, "to": 2.45, "step": 0.25, "words": ["So", "we", "asked", "it", "for", "a", "pet."] },
+    { "from": 5.75, "to": 6.95, "step": 0.25, "words": ["Day 1:", "it's", "an", "egg."] },
+    { "from": 7.0, "to": 7.95, "step": 0.25, "words": ["Keep", "it", "warm…"] },
+    { "from": 8.0, "to": 8.95, "step": 0.25, "words": ["It", "hatches!"] },
+    { "from": 9.0, "to": 10.45, "step": 0.25, "words": ["It", "grows", "up"] },
+    { "from": 10.5, "to": 11.95, "step": 0.25, "words": ["Then", "it", "gets", "hungry…"] },
+    { "from": 12.0, "to": 13.45, "step": 0.25, "words": ["Tap", "to", "feed", "it"] },
+    { "from": 13.5, "to": 14.45, "step": 0.25, "words": ["It", "has", "moods"] },
+    { "from": 14.5, "to": 16.45, "step": 0.25, "words": ["9", "Pofus", "to", "collect"] },
+    { "from": 16.5, "to": 17.95, "step": 0.25, "words": ["On", "your", "Lock", "Screen", "too"] },
+    { "from": 18.0, "to": 18.95, "step": 0.125, "words": ["No", "app.", "Just", "the", "widget."] }
+  ]
+}
