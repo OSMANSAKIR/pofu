@@ -10,7 +10,7 @@
 
 **▶ Watch the 24-second video:** [vertical 9:16](docs/pofu-promo.mp4) · [landscape 4:3](docs/pofu-promo-4x3.mp4) (MP4, with sound)
 
-[Türkçe](#türkçe) · [How it plays](#how-it-plays) · [Get your own](#get-your-own) · [Add a 10th Pofu](#add-a-10th-pofu)
+[Project page](https://osmansakir.com/projects/pofu/) · [Türkçe](#türkçe) · [How it plays](#how-it-plays) · [Get your own](#get-your-own) · [Add a 10th Pofu](#add-a-10th-pofu)
 
 </div>
 
